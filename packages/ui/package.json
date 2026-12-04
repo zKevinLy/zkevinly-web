@@ -16,7 +16,8 @@
     "components"
   ],
   "sideEffects": [
-    "**/*.css"
+    "**/*.css",
+    "**/lib/reorder.ts"
   ],
   "files": [
     "src",

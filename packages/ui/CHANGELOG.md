@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.1
+
+- **Fix: Grid / List / Columns / Reorder did nothing in production builds** (they worked in `astro dev`).
+  `ReorderToolbar` loads `lib/reorder` with a bare `import` just for what it does on load, and
+  `package.json` said only `**/*.css` has side effects, so the bundler dropped it as dead code. It is
+  now listed in `sideEffects`, and `tests/side-effects.test.ts` fails if a component imports a module
+  for its effects without declaring it.
+- A card's grip is now a bar across its top edge (grid) or a strip down its left edge (list), so taking
+  hold of it is taking hold of the card.
+
 ## 0.3.0
 
 - **Breaking:** `IconButton` and `CopyButton` are gone; `Button` does both. Use `variant="icon"` (with `label`

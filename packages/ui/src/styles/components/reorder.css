@@ -74,6 +74,24 @@
   width: 100%;
 }
 
+/* A card's grip is a bar across its top edge, so taking hold of it is taking hold of the card
+   itself (not of something inside it). The card makes room for it while reordering. */
+html:not([data-view='list']) .node .reorder-handle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  width: auto;
+  height: 1.5rem;
+  margin: 0;
+  border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
+  background: color-mix(in srgb, var(--text) 7%, transparent);
+}
+
+html:not([data-view='list']) [data-reorder-scope][data-editing] .node {
+  padding-top: 2.25rem;
+}
+
 /* A card's grip points along the row: sideways in a grid, turned upright in a list. */
 html[data-view='list'] .node .reorder-handle svg {
   transform: rotate(90deg);
@@ -184,11 +202,16 @@ html[data-view='list'] .reorder-section .node-aside {
   margin-left: auto;
 }
 
+/* A list row's grip is a strip down its left edge (see the card grip above). */
 html[data-view='list'] .reorder-section .node .reorder-handle {
-  order: 4;
-  width: 2rem;
-  height: 2rem;
-  margin: 0;
+  order: -1;
+  align-self: stretch;
+  flex: 0 0 1.75rem;
+  width: 1.75rem;
+  height: auto;
+  margin: -0.6rem 0 -0.6rem -1rem;
+  border-radius: calc(var(--radius) - 1px) 0 0 calc(var(--radius) - 1px);
+  background: color-mix(in srgb, var(--text) 7%, transparent);
 }
 
 @media (max-width: 640px) {
